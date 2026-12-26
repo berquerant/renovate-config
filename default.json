@@ -20,9 +20,161 @@
     },
     {
       "automerge": true,
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "matchUpdateTypes": [
         "minor"
+      ]
+    },
+    {
+      "description": "Group non-major GitHub Actions updates (all automerged)",
+      "groupName": "github-actions(non-major)",
+      "addLabels": [
+        "github-actions"
+      ],
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group GitHub Actions digest updates",
+      "groupName": "github-actions(digest)",
+      "addLabels": [
+        "github-actions"
+      ],
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ]
+    },
+    {
+      "description": "Group non-major Go module dependencies",
+      "groupName": "go({{updateType}})",
+      "addLabels": [
+        "go"
+      ],
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDatasources": [
+        "go"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group non-major Cargo dependencies",
+      "groupName": "cargo({{updateType}})",
+      "addLabels": [
+        "cargo"
+      ],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group non-major npm dependencies",
+      "groupName": "npm({{updateType}})",
+      "addLabels": [
+        "npm"
+      ],
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group non-major Python dependencies",
+      "groupName": "python({{updateType}})",
+      "addLabels": [
+        "python"
+      ],
+      "matchManagers": [
+        "pep621",
+        "pip_requirements",
+        "poetry"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group non-major mise tool updates",
+      "groupName": "mise({{updateType}})",
+      "addLabels": [
+        "mise"
+      ],
+      "matchManagers": [
+        "mise"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group Docker digest and patch updates",
+      "groupName": "docker({{updateType}})",
+      "addLabels": [
+        "docker"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "patch"
+      ]
+    },
+    {
+      "description": "Group Docker minor updates per image",
+      "groupName": "docker(minor): {{depName}}",
+      "addLabels": [
+        "docker"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ]
+    },
+    {
+      "description": "Group Go toolchain across go.mod, mise, and Dockerfile",
+      "groupName": "go-toolchain({{updateType}})",
+      "addLabels": [
+        "go"
+      ],
+      "matchManagers": [
+        "gomod",
+        "mise",
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "go",
+        "golang",
+        "docker.io/library/golang"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
       ]
     }
   ],

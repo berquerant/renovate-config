@@ -31,6 +31,10 @@ This preset extends `config:recommended` and prioritizes low-noise weekend updat
 - **Labels**: Adds the `renovate` label to all PRs (`:label(renovate)`) plus update-type labels (`digest`, `pin`, `patch`, `minor`, `major`).
 - **Range & pinning**: Uses `rangeStrategy: "bump"` and `helpers:pinGitHubActionDigests` to pin GitHub Actions to commit SHAs.
 - **Automerge**: Sets `platformAutomerge: true` and enables `automerge: true` for all `patch` updates and for `github-actions` `minor` updates.
+- **Grouping**: Groups non-major updates while keeping `major` updates as individual PRs.
+  - Splits `minor` and `patch` into separate groups (`{{updateType}}`) so `patch` automerge is not blocked by `minor` updates: `go`, `cargo`, `npm`, `python` (`pep621`, `pip_requirements`, `poetry`), `mise`, and `go-toolchain` (synchronizes Go across `go.mod`, `mise`, and `Dockerfile`).
+  - Groups `github-actions` `minor` and `patch` together as `github-actions(non-major)` (both automerge), and `digest` updates as `github-actions(digest)`.
+  - Groups Docker `digest` and `patch` as `docker({{updateType}})`, and `minor` per image as `docker(minor): {{depName}}`.
 - **Release age gate**: Enforces `minimumReleaseAge: "3 days"` with `minimumReleaseAgeBehaviour: "timestamp-required"` and `internalChecksFilter: "strict"`.
 
 ## Prerequisites & Caveats
